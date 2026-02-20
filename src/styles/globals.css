@@ -1,0 +1,71 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Load a friendly UI font used in the design (Poppins). Change if you prefer another font. */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap');
+
+/* design tokens */
+:root{
+  --radius: 0.625rem;
+  --color-primary: #10b981;
+  --color-primary-700: #059669;
+}
+
+/* basic fallback styles (in case Tailwind isn't applied immediately) */
+html,body,#root{height:100%;}
+body{font-family: 'Poppins', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; margin:0; background:#f9fafb; -webkit-font-smoothing:antialiased;}
+
+/* Simple container helpers used in components */
+.max-w-7xl{max-width:1120px;margin-left:auto;margin-right:auto;padding-left:1rem;padding-right:1rem}
+.max-w-5xl{max-width:900px;margin-left:auto;margin-right:auto;padding-left:1rem;padding-right:1rem}
+.mx-auto{margin-left:auto;margin-right:auto}
+
+/* header fallback */
+header{background:white;box-shadow:0 1px 4px rgba(0,0,0,0.06)}
+.sticky{position:sticky;top:0;z-index:50}
+
+/* simple utility fallbacks for colors */
+.bg-green-600{background-color:var(--color-primary)}
+.text-green-600{color:var(--color-primary)}
+.bg-white{background:white}
+.text-white{color:white}
+
+/* minor layout adjustments for search card */
+.shadow-md{box-shadow:0 4px 12px rgba(0,0,0,0.08)}
+.rounded-lg{border-radius:var(--radius)}
+
+/* small responsive fix */
+@media(min-width:768px){
+  .md\:grid-cols-4{display:grid;grid-template-columns:repeat(4,1fr)}
+}
+
+/* Form & input styles for a professional look */
+.search-card{padding:1.25rem;background:white;border-radius:var(--radius);box-shadow:0 8px 20px rgba(2,6,23,0.08)}
+.search-card .field{display:flex;flex-direction:column;gap:0.5rem}
+.form-label{font-size:0.875rem;color:#6b7280}
+.form-input{border:1px solid rgba(15,23,42,0.06);padding:0.625rem 0.75rem;border-radius:0.5rem;font-size:0.95rem;background:#fff}
+.form-input:focus{outline:none;box-shadow:0 0 0 3px rgba(16,185,129,0.12);border-color:var(--color-primary-700)}
+.form-select{appearance:none;border:1px solid rgba(15,23,42,0.06);padding:0.5rem;border-radius:0.5rem;background:#fff}
+.primary-btn{background:var(--color-primary);color:white;padding:0.6rem 1rem;border-radius:0.5rem;border:none;font-weight:600}
+.primary-btn:hover{background:var(--color-primary-700)}
+
+/* transitions and hover effects per Readme */
+.primary-btn, .form-input, .form-select, .search-card, .bg-white{transition:all 200ms ease}
+.bg-white:hover{transform:translateY(-4px);box-shadow:0 12px 30px rgba(2,6,23,0.12)}
+.primary-btn:active{transform:translateY(1px)}
+
+/* subtle icon rotation on hover */
+.icon-rotate:hover{transform:rotate(8deg)}
+
+/* suggestion dropdown */
+.suggestions{position:absolute;z-index:9999;background:white;border:1px solid rgba(0,0,0,0.06);border-radius:0.5rem;overflow:auto;max-height:220px;width:100%;left:0;right:0;box-shadow:0 10px 30px rgba(2,6,23,0.12)}
+.suggestions li{padding:0.5rem 0.75rem;cursor:pointer}
+.suggestions li:hover{background:#f3f4f6}
+
+/* responsive grid helper for form rows */
+.grid-cols-1{grid-template-columns:repeat(1,1fr)}
+.grid-cols-2{grid-template-columns:repeat(2,1fr)}
+.gap-4{gap:1rem}
+
+
